@@ -1,22 +1,702 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
-  <meta charset="UTF-8">
-  <title>MAXONA.AI — Coming Soon</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MAXONA.AI + MAXONA.IO — Premium Domains for Sale | Startup Package</title>
+  <meta
+    name="description"
+    content="MAXONA.AI and MAXONA.IO are for sale as one startup-ready package: premium dual domains plus this production front-end template (HTML, CSS, JS) included in the price."
+  />
+  <meta name="theme-color" content="#0d0f12" />
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="canonical" href="https://maxona.ai/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maxona.ai/" />
+  <meta property="og:title" content="MAXONA.AI + MAXONA.IO — Domains for Sale with Front-End Template" />
+  <meta property="og:description" content="Buy MAXONA.AI + MAXONA.IO together. Premium domains and this landing-page template included — ideal for launching your startup fast." />
+  <meta property="og:site_name" content="MAXONA" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MAXONA.AI + MAXONA.IO — Domains for Sale with Front-End Template" />
+  <meta name="twitter:description" content="Buy MAXONA.AI + MAXONA.IO together. Premium domains and this landing-page template included — ideal for launching your startup fast." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="translations.js"></script>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("maxona-lang");
+        if (l === "de") document.documentElement.lang = "de";
+        else if (l === "ua") document.documentElement.lang = "uk";
+        else if (l === "en") document.documentElement.lang = "en-US";
+        if (l) document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      background-color: #000;
-      color: #fff;
-      font-family: sans-serif;
-    }
+.hero-trust-item { background: none; border: none; cursor: pointer; text-align: center; color: inherit; font-family: inherit; transition: opacity 0.2s ease, transform 0.2s ease; }
+.hero-trust-item:hover { opacity: 0.75; transform: translateY(-2px); }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+.modal-overlay.is-open { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-box { position: relative; background: #1a1d22; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 36px 32px; max-width: 480px; width: 100%; animation: slideUp 0.25s ease; }
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: rgba(255,255,255,0.5); font-size: 24px; cursor: pointer; line-height: 1; }
+.modal-close:hover { color: #fff; }
+.modal-icon { font-size: 32px; margin-bottom: 12px; }
+.modal-title { font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 12px; }
+.modal-text { color: rgba(255,255,255,0.65); font-size: 15px; line-height: 1.6; margin: 0 0 20px; }
+.modal-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.modal-step { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: rgba(255,255,255,0.8); }
+.modal-list { color: rgba(255,255,255,0.7); font-size: 14px; padding-left: 20px; margin: 0 0 24px; line-height: 2; }
+.modal-email { color: #fff; font-size: 16px; font-weight: 600; margin: 0 0 20px; }
+.modal-btn { display: inline-block; background: #3A7A66; color: #fff; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.modal-btn:hover { background: #2e6354; }
   </style>
 </head>
 <body>
-  <h1>MAXONA.AI — Coming Soon 🚀</h1>
+  <div id="site-bg" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content" data-i18n="skip.link">Skip to content</a>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="#top" data-i18n-aria="brand.aria" aria-label="Go to the top of the page">
+          <img src="logo.svg" alt="Maxona Logo" class="brand-logo" aria-hidden="true">
+          <span>MAXONA.AI</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#included" data-i18n="nav.included">What's Included</a>
+          <a href="#why-buy" data-i18n="nav.whyBuy">Why Buy</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="#buy" data-i18n="nav.buy">Buy Now</a>
+        </nav>
+
+        <div class="header-end">
+          <div class="lang-switcher" data-lang-switcher>
+            <button
+              type="button"
+              class="lang-switcher-btn"
+              id="lang-toggle"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              data-i18n-aria="lang.label"
+              aria-label="Language"
+            >
+              <span class="lang-switcher-short" aria-hidden="true">EN</span>
+              <svg class="lang-switcher-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul class="lang-switcher-menu" id="lang-menu" role="listbox" hidden>
+              <li role="presentation">
+                <button type="button" role="option" data-lang-option="en" aria-selected="true" data-i18n="lang.en">English (US)</button>
+              </li>
+              <li role="presentation">
+                <button type="button" role="option" data-lang-option="de" aria-selected="false" data-i18n="lang.de">Deutsch</button>
+              </li>
+              <li role="presentation">
+                <button type="button" role="option" data-lang-option="ua" aria-selected="false" data-i18n="lang.ua">Українська</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="header-actions">
+            <a class="btn btn-secondary" href="#included" data-i18n="btn.seePackage">See the Package</a>
+            <a class="btn btn-primary" href="#buy" data-i18n="btn.inquire">Inquire to Buy</a>
+          </div>
+        </div>
+
+        <button
+          class="mobile-toggle"
+          id="mobile-menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <div
+    class="mobile-overlay"
+    id="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+  >
+    <button
+      class="mobile-overlay-close"
+      id="mobile-menu-close"
+      type="button"
+      aria-label="Close menu"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <nav class="mobile-overlay-nav" aria-label="Mobile navigation">
+      <a href="#included" data-i18n="nav.included">What's Included</a>
+      <a href="#why-buy" data-i18n="nav.whyBuy">Why Buy</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#buy" data-i18n="nav.buy">Buy Now</a>
+    </nav>
+
+    <div class="mobile-overlay-actions">
+      <a class="btn btn-secondary" href="#included" data-i18n="btn.seePackage">See the Package</a>
+      <a class="btn btn-primary" href="#buy" data-i18n="btn.inquire">Inquire to Buy</a>
+    </div>
+
+    <div class="mobile-overlay-lang">
+      <button type="button" data-lang-option="en" aria-selected="true">EN</button>
+      <button type="button" data-lang-option="de" aria-selected="false">DE</button>
+      <button type="button" data-lang-option="ua" aria-selected="false">UA</button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero hero--minimal" aria-labelledby="hero-title">
+      <div class="container hero-minimal">
+        <h1 id="hero-title" data-i18n-html="hero.title">MAXONA.AI <span class="hero-accent">+</span> MAXONA.IO are for sale — launch your startup on day one.</h1>
+        <p class="hero-price"><span class="hero-price-amount" data-i18n="hero.price.amount">$7,500</span> <span class="hero-price-label" data-i18n="hero.price.label">for both domains + full launch package</span></p>
+        <a class="btn btn-primary btn-hero" href="#buy" data-i18n="hero.btn.buy">Acquire Maxona</a>
+        <div class="hero-trust-block">
+          <button type="button" class="hero-trust-item" onclick="openModal('modal-payment')">
+            <span class="hero-trust-icon" aria-hidden="true">🔒</span>
+            <span class="hero-trust-label" data-i18n="trust.payment.label">Secure payment</span>
+            <span class="hero-trust-val" data-i18n="trust.payment.val">Via Escrow.com</span>
+          </button>
+          <button type="button" class="hero-trust-item" onclick="openModal('modal-transfer')">
+            <span class="hero-trust-icon" aria-hidden="true">📦</span>
+            <span class="hero-trust-label" data-i18n="trust.transfer.label">Full asset transfer</span>
+            <span class="hero-trust-val" data-i18n="trust.transfer.val">Domains + brand kit</span>
+          </button>
+          <button type="button" class="hero-trust-item" onclick="openModal('modal-delivery')">
+            <span class="hero-trust-icon" aria-hidden="true">⚡</span>
+            <span class="hero-trust-label" data-i18n="trust.delivery.label">Delivery</span>
+            <span class="hero-trust-val" data-i18n="trust.delivery.val">24–48h after confirm</span>
+          </button>
+          <button type="button" class="hero-trust-item" onclick="openModal('modal-support')">
+            <span class="hero-trust-icon" aria-hidden="true">✉️</span>
+            <span class="hero-trust-label" data-i18n="trust.support.label">Support</span>
+            <span class="hero-trust-val">info@maxona.ai</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-buy" aria-labelledby="why-buy-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="why.eyebrow">Why Buy Maxona</span>
+          <h2 id="why-buy-title" data-i18n="why.title">Advantages for founders building a startup</h2>
+          <p data-i18n="why.lead">
+            A strong domain is your first moat. Maxona gives you a memorable name, the extensions investors expect, and a polished site template so you spend runway on product — not branding from scratch.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card card">
+            <div class="feature-icon" aria-hidden="true">01</div>
+            <h3 data-i18n="why.f1.title">Instant credibility</h3>
+            <p data-i18n="why.f1.text">Short, pronounceable, and built for tech. MAXONA reads like a real product name on a pitch deck, not a placeholder you will replace in six months.</p>
+            <ul class="feature-list">
+              <li data-i18n="why.f1.li1">Six letters — easy to say and remember</li>
+              <li data-i18n="why.f1.li2">.AI signals category; .IO fits SaaS and dev tools</li>
+              <li data-i18n="why.f1.li3">Looks established before you ship v1</li>
+            </ul>
+          </article>
+
+          <article class="feature-card card">
+            <div class="feature-icon" aria-hidden="true">02</div>
+            <h3 data-i18n="why.f2.title">Save months of work</h3>
+            <p data-i18n="why.f2.text">Domain brokers, designers, and front-end contractors add cost and delay. This package bundles naming, zones, and a production template into one acquisition.</p>
+            <ul class="feature-list">
+              <li data-i18n="why.f2.li1">No separate bill for a landing page build</li>
+              <li data-i18n="why.f2.li2">Template already matches the Maxona brand aesthetic</li>
+              <li data-i18n="why.f2.li3">Deploy to Netlify, Vercel, or any static host in minutes</li>
+            </ul>
+          </article>
+
+          <article class="feature-card card">
+            <div class="feature-icon" aria-hidden="true">03</div>
+            <h3 data-i18n="why.f3.title">Built for AI &amp; SaaS startups</h3>
+            <p data-i18n="why.f3.text">Whether you are building agents, automation, analytics, or a dev platform — the name and extensions fit without forcing a rebrand later.</p>
+            <ul class="feature-list">
+              <li data-i18n="why.f3.li1">Works for B2B tools, APIs, and consumer AI apps</li>
+              <li data-i18n="why.f3.li2">Protect both zones so no one squats your name</li>
+              <li data-i18n="why.f3.li3">Customize the template for your product story</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="included" aria-labelledby="included-title">
+      <div class="container showcase-grid">
+        <article class="showcase-box card">
+          <span class="eyebrow" data-i18n="included.eyebrow">What's Included in the Price</span>
+          <h2 id="included-title" data-i18n="included.title">Everything you need to go from idea to live site</h2>
+          <p data-i18n="included.lead">
+            The sale is one package: both domains plus the front-end template for this website. You are not buying empty URLs — you are buying a launch stack you can show investors and customers this week.
+          </p>
+
+          <div class="mini-steps">
+            <div class="mini-step">
+              <strong>MAXONA.AI + MAXONA.IO</strong>
+              <span data-i18n="included.s1.text">Both premium domains transfer to you. Use .AI for marketing and .IO for your app, docs, or API — full brand control from day one.</span>
+            </div>
+
+            <div class="mini-step">
+              <strong data-i18n="included.s2.title">Front-end template (this site)</strong>
+              <span data-i18n="included.s2.text">The page you are reading is part of the deal: modern layout, responsive design, accessible markup, and split HTML / CSS / JS files.</span>
+            </div>
+
+            <div class="mini-step">
+              <strong data-i18n="included.s3.title">Customize and ship</strong>
+              <span data-i18n="included.s3.text">Change colors, copy, and sections in the source files. No framework lock-in — plain web standards any developer can maintain.</span>
+            </div>
+
+            <div class="mini-step">
+              <strong data-i18n="included.s4.title">Escrow.com-ready transfer</strong>
+              <span data-i18n="included.s4.text">Domains and digital assets delivered through a recognized Escrow.com service. You confirm receipt before funds release.</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="inventory-box card" aria-labelledby="inventory-title">
+          <div class="inventory-top">
+            <h2 class="inventory-title" id="inventory-title" data-i18n="inventory.title">What you receive</h2>
+            <span class="card-chip">maxona-startup-package</span>
+          </div>
+
+          <ul class="file-tree" aria-label="Package contents">
+            <li>
+              <code>MAXONA.AI</code>
+              <span class="file-note" data-i18n="inventory.ai">Primary domain — marketing, brand, AI product home</span>
+            </li>
+            <li>
+              <code>MAXONA.IO</code>
+              <span class="file-note" data-i18n="inventory.io">Secondary domain — app, dashboard, or developer site</span>
+            </li>
+            <li>
+              <code>index.html</code>
+              <span class="file-note" data-i18n="inventory.html">This landing page structure — edit and deploy</span>
+            </li>
+            <li>
+              <code>styles.css</code>
+              <span class="file-note" data-i18n="inventory.css">Full design system: colors, layout, responsive rules</span>
+            </li>
+            <li>
+              <code>script.js</code>
+              <span class="file-note" data-i18n="inventory.js">Mobile menu, language switcher, and interactions</span>
+            </li>
+            <li>
+              <code>background.js</code>
+              <span class="file-note" data-i18n="inventory.bg">Three.js branded gradients and particle animation</span>
+            </li>
+            <li>
+              <code>translations.js</code>
+              <span class="file-note" data-i18n="inventory.i18n">i18n-ready: EN live, DE + UA translations included</span>
+            </li>
+            <li>
+              <code>Transfer docs</code>
+              <span class="file-note" data-i18n="inventory.docs">Ownership proof and handoff checklist on request</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="transfer" aria-labelledby="transfer-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="transfer.eyebrow">How to Buy</span>
+          <h2 id="transfer-title" data-i18n="transfer.title">Simple, secure purchase process</h2>
+          <p data-i18n="transfer.lead">
+            Domain sales use industry-standard Escrow.com. You inspect the domains and template, confirm delivery, then funds release — same flow used for high-value domain transactions worldwide.
+          </p>
+          <p class="escrow-note">All transactions processed through Escrow.com — industry standard for secure domain acquisitions worldwide.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card card transfer-step">
+            <div class="feature-icon" aria-hidden="true">01</div>
+            <h3 data-i18n="transfer.s1.title">Send an inquiry</h3>
+            <p data-i18n="transfer.s1.text">Tell us your budget and startup plans. We will confirm availability and recommend an Escrow.com platform.</p>
+            <ul class="feature-list">
+              <li data-i18n="transfer.s1.li1">Email via the Buy Now section</li>
+              <li data-i18n="transfer.s1.li2">Quick response on serious offers</li>
+              <li data-i18n="transfer.s1.li3">Preview the live template before you commit</li>
+            </ul>
+          </article>
+
+          <article class="feature-card card transfer-step">
+            <div class="feature-icon" aria-hidden="true">02</div>
+            <h3 data-i18n="transfer.s2.title">Escrow.com opens, assets delivered</h3>
+            <p data-i18n="transfer.s2.text">Both domains push to your registrar. The front-end template and source files are delivered through Escrow.com file exchange.</p>
+            <ul class="feature-list">
+              <li data-i18n="transfer.s2.li1">MAXONA.AI and MAXONA.IO transferred together</li>
+              <li data-i18n="transfer.s2.li2">HTML, CSS, and JS included — no extra fee</li>
+              <li data-i18n="transfer.s2.li3">Ownership documentation provided</li>
+            </ul>
+          </article>
+
+          <article class="feature-card card transfer-step">
+            <div class="feature-icon" aria-hidden="true">03</div>
+            <h3 data-i18n="transfer.s3.title">You confirm, deal closes</h3>
+            <p data-i18n="transfer.s3.text">Verify domain control and that you have the template files. Escrow.com releases payment only after you approve.</p>
+            <ul class="feature-list">
+              <li data-i18n="transfer.s3.li1">Inspection period for your team</li>
+              <li data-i18n="transfer.s3.li2">Deploy the template on your new domains</li>
+              <li data-i18n="transfer.s3.li3">Start building your startup immediately</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="transfer-note" data-i18n="transfer.note">
+          The front-end template you see on this page is included in the sale price — not sold separately. One package for founders who want to move fast.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+          <h2 id="faq-title" data-i18n="faq.title">Common questions about buying Maxona</h2>
+          <p data-i18n="faq.lead">
+            Straight answers about the domain sale, the included template, and what founders get when they buy.
+          </p>
+        </div>
+
+        <div class="faq">
+          <details class="faq-item">
+            <summary data-i18n="faq.q1">What am I actually buying?</summary>
+            <div class="faq-body" data-i18n-html="faq.a1">
+              You are buying <strong>MAXONA.AI</strong> and <strong>MAXONA.IO</strong> together, plus the <strong>front-end template for this website</strong> (HTML, CSS, and JavaScript source files). It is one package designed for startups — domains and a deployable landing page, not domains alone.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Is this website template really included?</summary>
+            <div class="faq-body" data-i18n="faq.a2">
+              Yes. The design and code powering this page are part of the sale. You can host it on either domain, rebrand the copy, and extend the layout without paying a separate development fee.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">Why is this useful for starting a startup?</summary>
+            <div class="faq-body" data-i18n="faq.a3">
+              Founders lose weeks on naming, domain auctions, and landing-page builds. Maxona removes that friction: you get a credible brand URL, a matching product domain, and a professional site you can show users and investors while you build the product.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">Can I buy only one domain or only the template?</summary>
+            <div class="faq-body" data-i18n="faq.a4">
+              The package is sold as one unit — both domains and the template together. That keeps the brand intact for the buyer and reflects the full value of the startup launch stack.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">How does payment and transfer work?</summary>
+            <div class="faq-body" data-i18n="faq.a5">
+              We use recognized Escrow.com services (Escrow.com, Dan.com, or Sedo). You fund Escrow.com, domains transfer to your account, template files are delivered, and you release funds after confirming everything arrived.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q6">Can I preview the template before buying?</summary>
+            <div class="faq-body" data-i18n="faq.a6">
+              You are viewing it now. This live page is the template. On inquiry, we can share the source file structure and answer technical questions before you open Escrow.com.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q7">How do I make an offer?</summary>
+            <div class="faq-body" data-i18n-html="faq.a7">
+              Use the <strong>Inquire to Buy</strong> button below or email with your budget range and intended use. Pricing is negotiated per offer based on comparable premium .AI and bundled asset sales.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="buy" aria-labelledby="buy-title">
+      <div class="container">
+        <div class="cta-wrap">
+          <span class="eyebrow" data-i18n="buy.eyebrow">Domains for Sale</span>
+
+          <div class="cta-grid">
+            <div>
+              <h2 id="buy-title" data-i18n="buy.title">Buy MAXONA.AI + MAXONA.IO — template included</h2>
+              <p data-i18n-html="buy.lead">
+                Premium domains and this front-end template, one price. Ideal for founders who want to <strong style="color:var(--text);font-weight:600">launch faster</strong>, look professional from day one, and own both <strong style="color:var(--text);font-weight:600">.AI</strong> and <strong style="color:var(--text);font-weight:600">.IO</strong> before someone else does. Send an inquiry — serious buyers welcome.
+              </p>
+            </div>
+
+            <div class="cta-buttons">
+              <a class="btn btn-primary" data-i18n-mail="buy" href="mailto:info@maxona.ai">Initiate Transfer</a>
+              <a class="btn btn-secondary" data-i18n-mail="ask" href="mailto:info@maxona.ai" data-i18n="btn.askPackage">Ask About the Package</a>
+            </div>
+            <p class="cta-trust">Escrow.com protected · Funds release only after your approval · Zero risk to buyer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <div class="footer-copy">© <span id="current-year">2026</span> <span data-i18n="footer.copy">MAXONA — MAXONA.AI + MAXONA.IO for sale. Front-end template included.</span></div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="#included" data-i18n="nav.included">What's Included</a>
+          <a href="#why-buy" data-i18n="nav.whyBuy">Why Buy</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="mailto:info@maxona.ai">info@maxona.ai</a>
+        </nav>
+      </div>
+
+      <div class="footer-row">
+        <div class="footer-meta">
+          <strong data-i18n="footer.domains">Domains</strong> <span data-i18n="footer.domains.val">MAXONA.AI · MAXONA.IO — for sale</span>
+        </div>
+        <div class="footer-meta">
+          <strong data-i18n="footer.transfer">Secure transfer via</strong> Escrow.com
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modal-payment" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-payment')" aria-label="Close">×</button>
+      <div class="modal-icon">🔒</div>
+      <h3 class="modal-title">Secure Payment</h3>
+      <p class="modal-text">All transactions are processed through Escrow.com — the industry standard for domain acquisitions. Your funds are held securely until you confirm delivery.</p>
+      <div class="modal-steps">
+        <div class="modal-step">1. Agree on terms</div>
+        <div class="modal-step">2. Buyer pays Escrow.com</div>
+        <div class="modal-step">3. Seller transfers domains + brand kit</div>
+        <div class="modal-step">4. Buyer approves → funds released</div>
+      </div>
+      <a class="modal-btn" href="https://www.escrow.com" target="_blank" rel="noopener noreferrer">Open Escrow.com →</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-transfer" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-transfer')" aria-label="Close">×</button>
+      <div class="modal-icon">📦</div>
+      <h3 class="modal-title">Full Asset Transfer</h3>
+      <p class="modal-text">You receive everything in one package — no hidden extras, no separate fees.</p>
+      <ul class="modal-list">
+        <li>MAXONA.AI domain</li>
+        <li>MAXONA.IO domain</li>
+        <li>index.html landing page</li>
+        <li>styles.css</li>
+        <li>script.js</li>
+        <li>background.js</li>
+        <li>translations.js</li>
+        <li>Logo SVG source file</li>
+        <li>Transfer documentation</li>
+      </ul>
+      <a class="modal-btn" href="#included">See Full Package →</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-delivery" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-delivery')" aria-label="Close">×</button>
+      <div class="modal-icon">⚡</div>
+      <h3 class="modal-title">Delivery</h3>
+      <p class="modal-text">After payment is confirmed via Escrow.com, all assets are transferred within 24–48 hours.</p>
+      <div class="modal-steps">
+        <div class="modal-step">1. Escrow confirms payment</div>
+        <div class="modal-step">2. Domains pushed to your registrar</div>
+        <div class="modal-step">3. Brand kit files delivered</div>
+        <div class="modal-step">4. You approve and go live</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-support" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-support')" aria-label="Close">×</button>
+      <div class="modal-icon">✉️</div>
+      <h3 class="modal-title">Support</h3>
+      <p class="modal-text">Have questions before buying? We respond to all serious inquiries promptly.</p>
+      <p class="modal-email">info@maxona.ai</p>
+      <a class="modal-btn" href="mailto:info@maxona.ai">Send Email →</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="background.js" defer></script>
+  <script src="script.js" defer></script>
+  <script>
+var MODAL_TRANSLATIONS = {
+  en: {
+    'modal-payment': {
+      title: 'Secure Payment',
+      text: 'All transactions are processed through Escrow.com — the industry standard for domain acquisitions. Your funds are held securely until you confirm delivery.',
+      steps: ['1. Agree on terms', '2. Buyer pays Escrow.com', '3. Seller transfers domains + brand kit', '4. Buyer approves → funds released'],
+      btn: 'Open Escrow.com →', btnHref: 'https://www.escrow.com'
+    },
+    'modal-transfer': {
+      title: 'Full Asset Transfer',
+      text: 'You receive everything in one package — no hidden extras, no separate fees.',
+      list: ['MAXONA.AI domain', 'MAXONA.IO domain', 'index.html landing page', 'styles.css', 'script.js', 'background.js', 'translations.js', 'Logo SVG source file', 'Transfer documentation'],
+      btn: 'See Full Package →', btnHref: '#included'
+    },
+    'modal-delivery': {
+      title: 'Delivery',
+      text: 'After payment is confirmed via Escrow.com, all assets are transferred within 24–48 hours.',
+      steps: ['1. Escrow confirms payment', '2. Domains pushed to your registrar', '3. Brand kit files delivered', '4. You approve and go live']
+    },
+    'modal-support': {
+      title: 'Support',
+      text: 'Have questions before buying? We respond to all serious inquiries promptly.',
+      email: 'info@maxona.ai',
+      btn: 'Send Email →', btnHref: 'mailto:info@maxona.ai'
+    }
+  },
+  de: {
+    'modal-payment': {
+      title: 'Sichere Zahlung',
+      text: 'Alle Transaktionen werden über Escrow.com abgewickelt — der Branchenstandard für Domain-Käufe. Ihre Mittel sind sicher verwahrt, bis Sie den Erhalt bestätigen.',
+      steps: ['1. Bedingungen vereinbaren', '2. Käufer zahlt an Escrow.com', '3. Verkäufer überträgt Domains + Brand-Kit', '4. Käufer bestätigt → Zahlung freigegeben'],
+      btn: 'Escrow.com öffnen →', btnHref: 'https://www.escrow.com'
+    },
+    'modal-transfer': {
+      title: 'Vollständige Asset-Übertragung',
+      text: 'Sie erhalten alles in einem Paket — keine versteckten Extras, keine Zusatzgebühren.',
+      list: ['MAXONA.AI domain', 'MAXONA.IO domain', 'index.html landing page', 'styles.css', 'script.js', 'background.js', 'translations.js', 'Logo SVG source file', 'Übertragungsdokumentation'],
+      btn: 'Vollständiges Paket ansehen →', btnHref: '#included'
+    },
+    'modal-delivery': {
+      title: 'Lieferung',
+      text: 'Nach Zahlungsbestätigung über Escrow.com werden alle Assets innerhalb von 24–48 Stunden übertragen.',
+      steps: ['1. Escrow bestätigt die Zahlung', '2. Domains werden zu Ihrem Registrar übertragen', '3. Brand-Kit-Dateien geliefert', '4. Sie bestätigen und gehen live']
+    },
+    'modal-support': {
+      title: 'Support',
+      text: 'Haben Sie Fragen vor dem Kauf? Wir antworten auf alle ernsthaften Anfragen zeitnah.',
+      email: 'info@maxona.ai',
+      btn: 'E-Mail senden →', btnHref: 'mailto:info@maxona.ai'
+    }
+  },
+  ua: {
+    'modal-payment': {
+      title: 'Безпечна оплата',
+      text: 'Усі транзакції проходять через Escrow.com — галузевий стандарт для угод з доменами. Ваші кошти надійно заморожені до підтвердження отримання.',
+      steps: ['1. Погодження умов', '2. Покупець оплачує через Escrow.com', '3. Продавець передає домени + бренд-кіт', '4. Покупець підтверджує → кошти звільняються'],
+      btn: 'Відкрити Escrow.com →', btnHref: 'https://www.escrow.com'
+    },
+    'modal-transfer': {
+      title: 'Повна передача активів',
+      text: 'Ви отримуєте все одним пакетом — без прихованих доплат і окремих платежів.',
+      list: ['MAXONA.AI domain', 'MAXONA.IO domain', 'index.html landing page', 'styles.css', 'script.js', 'background.js', 'translations.js', 'Logo SVG source file', 'Документація з передачі'],
+      btn: 'Переглянути повний пакет →', btnHref: '#included'
+    },
+    'modal-delivery': {
+      title: 'Доставка',
+      text: 'Після підтвердження оплати через Escrow.com усі активи передаються протягом 24–48 годин.',
+      steps: ['1. Escrow підтверджує оплату', '2. Домени переходять до вашого реєстратора', '3. Файли бренд-кіту доставлені', '4. Ви підтверджуєте і виходите онлайн']
+    },
+    'modal-support': {
+      title: 'Підтримка',
+      text: 'Залишились питання перед покупкою? Ми оперативно відповімо на будь-яке ваше звернення.',
+      email: 'info@maxona.ai',
+      btn: 'Надіслати листа →', btnHref: 'mailto:info@maxona.ai'
+    }
+  }
+};
+
+function getCurrentLang() {
+  try { return localStorage.getItem('maxona-lang') || 'en'; } catch(e) { return 'en'; }
+}
+
+function renderModal(id) {
+  var lang = getCurrentLang();
+  var t = (MODAL_TRANSLATIONS[lang] || MODAL_TRANSLATIONS['en'])[id];
+  if (!t) return;
+  var box = document.querySelector('#' + id + ' .modal-box');
+  if (!box) return;
+  var html = '<button class="modal-close" onclick="closeModal(\'' + id + '\')" aria-label="Close">×</button>';
+  html += '<div class="modal-icon">' + {
+    'modal-payment': '🔒',
+    'modal-transfer': '📦',
+    'modal-delivery': '⚡',
+    'modal-support': '✉️'
+  }[id] + '</div>';
+  html += '<h3 class="modal-title">' + t.title + '</h3>';
+  html += '<p class="modal-text">' + t.text + '</p>';
+  if (t.steps) {
+    html += '<div class="modal-steps">';
+    t.steps.forEach(function(s) { html += '<div class="modal-step">' + s + '</div>'; });
+    html += '</div>';
+  }
+  if (t.list) {
+    html += '<ul class="modal-list">';
+    t.list.forEach(function(i) { html += '<li>' + i + '</li>'; });
+    html += '</ul>';
+  }
+  if (t.email) html += '<p class="modal-email">' + t.email + '</p>';
+  if (t.btn) html += '<a class="modal-btn" href="' + t.btnHref + '"' + (t.btnHref.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + t.btn + '</a>';
+  box.innerHTML = html;
+}
+
+function openModal(id) {
+  renderModal(id);
+  document.getElementById(id).classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+function closeModalOnOverlay(e) {
+  if (e.target === e.currentTarget) {
+    e.currentTarget.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.is-open').forEach(function(m) {
+      m.classList.remove('is-open');
+    });
+    document.body.style.overflow = '';
+  }
+});
+  </script>
 </body>
 </html>
