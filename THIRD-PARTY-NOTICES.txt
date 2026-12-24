@@ -1,0 +1,18 @@
+MAXONA landing page — third-party dependency notices
+
+Three.js r160 (0.160.0)
+Source: https://github.com/mrdoob/three.js/tree/r160
+License: MIT — https://github.com/mrdoob/three.js/blob/r160/LICENSE
+Loaded as a version-pinned CDN script:
+https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js
+No Three.js source is bundled in this archive.
+
+Inter font
+Source: https://github.com/rsms/inter
+License: SIL Open Font License 1.1 — https://github.com/rsms/inter/blob/master/LICENSE.txt
+Loaded via Google Fonts; no font binary is bundled in this archive.
+Keep applicable license and attribution if self-hosting or redistributing.
+
+Brand logo and generated PNGs are derived from the supplied owner asset.
+This notice is not a warranty of ownership or trademark availability.
+Before distribution, verify the applicable licenses and rights of all assets.

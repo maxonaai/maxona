@@ -12,10 +12,11 @@
 
   --text: #f5f7fa;
   --text-soft: #9aa3ad;
-  --text-dim: #6f7a86;
+  --text-dim: #8b98a5;
 
   --accent: #3A7A66;
   --accent-2: #5FA98C;
+  --accent-text: #80bea7;
   --accent-dark: #0f1712;
 
   --success: #87f5a2;
@@ -74,6 +75,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: radial-gradient(ellipse at 18% 20%, rgba(58,122,102,.12), transparent 60%), radial-gradient(ellipse at 88% 78%, rgba(95,169,140,.08), transparent 55%), var(--bg);
 }
 
 #site-bg canvas {
@@ -103,6 +105,18 @@ a {
   text-decoration: none;
 }
 
+.btn,
+.btn:hover,
+.brand,
+.brand:hover,
+.desktop-nav a,
+.desktop-nav a:hover,
+.mobile-nav-links a,
+.mobile-overlay-nav a,
+.footer-links a {
+  text-decoration: none;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -114,7 +128,7 @@ button {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 10px;
 }
@@ -182,7 +196,7 @@ summary:focus-visible {
   border-radius: 999px;
   background: rgba(58, 122, 102, 0.08);
   border: 1px solid rgba(58, 122, 102, 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: clamp(0.6875rem, 2vw, 0.8125rem);
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -238,6 +252,7 @@ summary:focus-visible {
 
   .btn-primary:hover {
     background: #c6ff52;
+    color: var(--bg);
   }
 
   .btn-secondary:hover {
@@ -258,7 +273,7 @@ summary:focus-visible {
     background: rgba(255, 255, 255, 0.06);
   }
 
-  .mobile-overlay-lang button:hover {
+  .mobile-overlay-lang a:hover {
     background: rgba(255, 255, 255, 0.06);
     color: var(--text);
   }
@@ -298,8 +313,8 @@ summary:focus-visible {
 }
 
 .header-inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   column-gap: clamp(16px, 2vw, 28px);
   min-height: var(--header-height);
@@ -327,6 +342,7 @@ summary:focus-visible {
 
 .desktop-nav {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
@@ -357,15 +373,10 @@ summary:focus-visible {
 }
 
 /* Language switcher — top-right */
-/* NOTE FOR BUYER: EN is live by default for launch. Full DE/UA translations
-   already exist in translations.js and the switcher logic is fully working
-   in script.js — this is disabled here on purpose for a clean single-language
-   launch. To re-enable: delete/comment out the "display: none" rules below
-   for .lang-switcher and .mobile-overlay-lang. No other code changes needed. */
+/* English and German each have a static, indexable page. */
 .lang-switcher {
   position: relative;
   flex-shrink: 0;
-  display: none;
 }
 
 .lang-switcher-btn {
@@ -420,7 +431,7 @@ summary:focus-visible {
   margin: 0;
 }
 
-.lang-switcher-menu button {
+.lang-switcher-menu a {
   display: flex;
   align-items: center;
   width: 100%;
@@ -438,9 +449,9 @@ summary:focus-visible {
     color var(--transition);
 }
 
-.lang-switcher-menu button.is-active {
+.lang-switcher-menu a.is-active {
   background: rgba(58, 122, 102, 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -450,7 +461,7 @@ summary:focus-visible {
     border-color: rgba(255, 255, 255, 0.14);
   }
 
-  .lang-switcher-menu button:hover {
+  .lang-switcher-menu a:hover {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text);
   }
@@ -495,15 +506,20 @@ summary:focus-visible {
   background: rgba(13, 15, 18, 0.97);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  color: var(--text);
+  overflow-y: auto;
+  justify-content: safe center;
 }
 
-.mobile-overlay.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
+.mobile-overlay:not([open]) { display: none; }
+.mobile-overlay[open] { display: flex; }
+.mobile-overlay::backdrop { background: transparent; }
 
 .mobile-overlay-close {
   position: absolute;
@@ -565,11 +581,11 @@ summary:focus-visible {
 }
 
 .mobile-overlay-lang {
-  display: none; /* See NOTE above .lang-switcher — same toggle applies here */
+  display: flex;
   gap: 0.5rem;
 }
 
-.mobile-overlay-lang button {
+.mobile-overlay-lang a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -589,9 +605,9 @@ summary:focus-visible {
     border-color var(--transition);
 }
 
-.mobile-overlay-lang button.is-active {
+.mobile-overlay-lang a.is-active {
   background: rgba(58, 122, 102, 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(58, 122, 102, 0.3);
 }
 
@@ -607,8 +623,8 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: min(88vh, 820px);
-  padding-block: clamp(4rem, 12vw, 7rem);
+  min-height: min(80vh, 720px);
+  padding-block: clamp(3rem, 8vw, 5rem);
   text-align: center;
 }
 
@@ -616,7 +632,7 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.75rem, 4vw, 2.75rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
   max-width: 920px;
   margin-inline: auto;
 }
@@ -624,13 +640,13 @@ summary:focus-visible {
 .hero-minimal h1 {
   margin: 0;
   font-size: clamp(2.25rem, 6vw + 0.5rem, 4.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .hero-accent {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hero-price {
@@ -639,7 +655,7 @@ summary:focus-visible {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.5rem 0.75rem;
-  margin: 1.75rem 0 2.25rem;
+  margin: 0;
 }
 
 .hero-price-amount {
@@ -686,8 +702,8 @@ summary:focus-visible {
   margin: 18px 0;
   max-width: 860px;
   font-size: clamp(2rem, 5vw + 0.75rem, 4.875rem);
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -740,7 +756,7 @@ summary:focus-visible {
 .hero-card {
   position: relative;
   isolation: isolate;
-  min-height: min(560px, auto);
+  min-height: auto;
   padding: 26px;
   overflow: hidden;
   border-radius: var(--radius-xl);
@@ -782,7 +798,7 @@ summary:focus-visible {
   border-radius: 999px;
   background: rgba(58, 122, 102, 0.08);
   border: 1px solid rgba(58, 122, 102, 0.18);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: clamp(0.75rem, 2vw, 0.8125rem);
   font-weight: 700;
   line-height: 1.2;
@@ -851,7 +867,7 @@ summary:focus-visible {
   padding: 0 12px;
   border-radius: 999px;
   background: #111712;
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(58, 122, 102, 0.16);
   font-size: 12px;
   font-weight: 700;
@@ -889,7 +905,7 @@ summary:focus-visible {
   border-radius: 16px;
   background: rgba(58, 122, 102, 0.08);
   border: 1px solid rgba(58, 122, 102, 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 18px;
   font-weight: 800;
 }
@@ -1032,7 +1048,7 @@ summary:focus-visible {
 }
 
 .file-tree code {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -1108,7 +1124,7 @@ summary:focus-visible {
 .faq-item summary::after {
   content: "+";
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 22px;
   font-weight: 400;
   line-height: 1;
@@ -1284,7 +1300,7 @@ summary:focus-visible {
 }
 
 /* Mobile header — logo + hamburger only */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .header-inner {
     display: flex;
     justify-content: space-between;
@@ -1510,3 +1526,36 @@ summary:focus-visible {
     border-bottom: none;
   }
 }
+/* Dialogs moved from index.html; preserve the original visual design. */
+.emphasis { color: var(--text); font-weight: 600; }
+.hero-trust-item { background: none; border-top: none; border-left: none; cursor: pointer; text-align: center; color: inherit; font-family: inherit; transition: opacity .2s ease, transform .2s ease; min-width: 0; overflow-wrap: anywhere; }
+.hero-trust-item:focus-visible { outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .hero-trust-item:hover { opacity: .75; transform: translateY(-2px); } }
+.modal-overlay { display: none; position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: none; color: var(--text); background: rgba(0,0,0,.75); z-index: 1000; align-items: center; justify-content: center; justify-content: safe center; padding: clamp(12px, 4vw, 24px); overflow-y: auto; }
+.modal-overlay[open] { display: flex; animation: maxona-fade-in .2s ease; }
+.modal-overlay::backdrop { background: transparent; }
+@keyframes maxona-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-box { position: relative; background: #1a1d22; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 36px clamp(18px, 5vw, 32px); max-width: 480px; width: 100%; max-height: 100%; overflow-y: auto; overflow-wrap: anywhere; animation: maxona-slide-up .25s ease; }
+@keyframes maxona-slide-up { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-close { position: absolute; top: 8px; right: 12px; width: 44px; height: 44px; background: none; border: none; color: rgba(255,255,255,.72); font-size: 24px; cursor: pointer; line-height: 1; }
+.modal-close:hover { color: #fff; }
+.modal-icon { font-size: 32px; margin-bottom: 12px; }
+.modal-title { font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 12px; }
+.modal-text { color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.6; margin: 0 0 20px; }
+.modal-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.modal-step { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: rgba(255,255,255,.85); }
+.modal-list { color: rgba(255,255,255,.8); font-size: 14px; padding-left: 20px; margin: 0 0 24px; line-height: 1.8; }
+.modal-email { color: #fff; font-size: 16px; font-weight: 600; margin: 0 0 20px; }
+.modal-btn { display: inline-flex; align-items: center; min-height: 44px; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.modal-btn:hover { background: #2e6354; }
+.cta-trust { grid-column: 1 / -1; font-size: .875rem !important; }
+.escrow-note { margin-top: .75rem !important; font-size: .875rem !important; }
+.hero-minimal h1 { overflow-wrap: anywhere; }
+.hero-trust-val { overflow-wrap: anywhere; }
+.lang-switcher-menu[hidden] { display: none; }
+.mobile-overlay .mobile-overlay-close { flex-shrink: 0; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-overlay { gap: 1rem; padding: 4rem 1rem 1rem; }
+  .mobile-overlay-nav { gap: .25rem; }
+}
+@media print { #site-bg, .modal-overlay, .mobile-overlay { display: none !important; } }
