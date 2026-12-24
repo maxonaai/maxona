@@ -1,300 +1,154 @@
+/* MAXONA — accessible navigation and dialogs. Language pages have their own URLs. */
 (function () {
   "use strict";
+  var MOBILE_BREAKPOINT = 960;
+  var body = document.body;
+  var language = document.documentElement.lang === "de" ? "de" : "en";
+  var dictionary = typeof TRANSLATIONS !== "undefined" ? TRANSLATIONS[language] : null;
+  var menuButton = document.getElementById("mobile-menu-button");
+  var mobileMenu = document.getElementById("mobile-menu");
+  var switcher = document.querySelector("[data-lang-switcher]");
+  var langToggle = document.getElementById("lang-toggle");
+  var langMenu = document.getElementById("lang-menu");
+  var activeDialog = null;
+  var previousOverflow = "";
 
-  var STORAGE_KEY = "maxona-lang";
-  var DEFAULT_LANG = "en";
-  var SUPPORTED = { en: true, de: true, ua: true };
-  var HTML_LANG = { en: "en-US", de: "de", ua: "uk" };
-  var LANG_SHORT = { en: "EN", de: "DE", ua: "UA" };
-
-  var currentLang = DEFAULT_LANG;
-  var i18nIndex = null;
-  var menuButton = null;
-  var mobileMenu = null;
-  var langSwitcher = null;
-  var langToggle = null;
-  var langMenu = null;
-
-  function getStoredLang() {
-    try {
-      var stored = localStorage.getItem(STORAGE_KEY);
-      return SUPPORTED[stored] ? stored : DEFAULT_LANG;
-    } catch (err) {
-      return DEFAULT_LANG;
-    }
-  }
-
-  function buildI18nIndex() {
-    var text = new Map();
-    var html = new Map();
-
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (!text.has(key)) {
-        text.set(key, []);
+  // A local file:// preview does not resolve a directory to index.html.
+  // Keep the clean, crawlable / and /de/ links on HTTP(S) hosting.
+  if (window.location.protocol === "file:") {
+    document.querySelectorAll("[data-lang-option]").forEach(function (link) {
+      var nextLanguage = link.getAttribute("data-lang-option");
+      if (nextLanguage === "en") {
+        link.setAttribute("href", language === "de" ? "../index.html" : "./index.html");
+      } else if (nextLanguage === "de") {
+        link.setAttribute("href", language === "de" ? "./index.html" : "de/index.html");
       }
-      text.get(key).push(el);
-    });
-
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-html");
-      if (!html.has(key)) {
-        html.set(key, []);
-      }
-      html.get(key).push(el);
-    });
-
-    var aria = new Map();
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-aria");
-      if (!aria.has(key)) {
-        aria.set(key, []);
-      }
-      aria.get(key).push(el);
-    });
-
-    return {
-      text: text,
-      html: html,
-      aria: aria,
-      mailBuy: document.querySelectorAll('[data-i18n-mail="buy"]'),
-      mailAsk: document.querySelectorAll('[data-i18n-mail="ask"]'),
-      langOptions: document.querySelectorAll("[data-lang-option]")
-    };
-  }
-
-  function encodeMailParam(value) {
-    return encodeURIComponent(value).replace(/%20/g, "%20");
-  }
-
-  function buildMailto(email, subjectKey, bodyKey, dict) {
-    var subject = encodeMailParam(dict[subjectKey] || "");
-    var body = encodeMailParam(dict[bodyKey] || "");
-    return "mailto:" + email + "?subject=" + subject + "&body=" + body;
-  }
-
-  function updateMenuAria() {
-    if (!menuButton || !mobileMenu) {
-      return;
-    }
-    var dict = TRANSLATIONS[currentLang];
-    var isOpen = mobileMenu.classList.contains("is-open");
-    menuButton.setAttribute("aria-label", isOpen ? dict["menu.close"] : dict["menu.open"]);
-  }
-
-  function updateLangSwitcherUI() {
-    if (!langToggle || !langMenu) {
-      return;
-    }
-
-    var short = LANG_SHORT[currentLang];
-    var label = langToggle.querySelector(".lang-switcher-short");
-    if (label) {
-      label.textContent = short;
-    }
-    langToggle.setAttribute("aria-label", TRANSLATIONS[currentLang]["lang.label"] + ": " + short);
-
-    i18nIndex.langOptions.forEach(function (btn) {
-      var code = btn.getAttribute("data-lang-option");
-      var active = code === currentLang;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
     });
   }
 
-  function applyLanguage(lang) {
-    if (!SUPPORTED[lang] || !TRANSLATIONS[lang]) {
-      lang = DEFAULT_LANG;
-    }
-
-    currentLang = lang;
-    var dict = TRANSLATIONS[lang];
-
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch (err) {
-      /* ignore */
-    }
-
-    document.documentElement.lang = HTML_LANG[lang] || "en";
-    document.documentElement.setAttribute("data-lang", lang);
-
-    i18nIndex.text.forEach(function (elements, key) {
-      var value = dict[key];
-      if (value === undefined) {
-        return;
-      }
-      for (var i = 0; i < elements.length; i++) {
-        elements[i].textContent = value;
-      }
-    });
-
-    i18nIndex.html.forEach(function (elements, key) {
-      var value = dict[key];
-      if (value === undefined) {
-        return;
-      }
-      for (var j = 0; j < elements.length; j++) {
-        elements[j].innerHTML = value;
-      }
-    });
-
-    i18nIndex.aria.forEach(function (elements, key) {
-      var value = dict[key];
-      if (value === undefined) {
-        return;
-      }
-      for (var k = 0; k < elements.length; k++) {
-        elements[k].setAttribute("aria-label", value);
-      }
-    });
-
-    if (dict["meta.title"]) {
-      document.title = dict["meta.title"];
-    }
-
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && dict["meta.description"]) {
-      metaDesc.setAttribute("content", dict["meta.description"]);
-    }
-
-    var email = "info@maxona.ai";
-    var buyHref = buildMailto(email, "mail.subject.buy", "mail.body.buy", dict);
-    var askHref = buildMailto(email, "mail.subject.ask", "mail.body.ask", dict);
-
-    for (var b = 0; b < i18nIndex.mailBuy.length; b++) {
-      i18nIndex.mailBuy[b].setAttribute("href", buyHref);
-    }
-    for (var a = 0; a < i18nIndex.mailAsk.length; a++) {
-      i18nIndex.mailAsk[a].setAttribute("href", askHref);
-    }
-
-    updateLangSwitcherUI();
-    updateMenuAria();
+  function setMenuState(open) {
+    if (!menuButton) return;
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", dictionary
+      ? dictionary[open ? "menu.close" : "menu.open"]
+      : (language === "de" ? (open ? "Menü schließen" : "Menü öffnen")
+        : (open ? "Close menu" : "Open menu")));
   }
 
-  function closeLangMenu() {
-    if (!langSwitcher || !langToggle || !langMenu) {
-      return;
-    }
-    langSwitcher.classList.remove("is-open");
+  function closeLanguageMenu(restoreFocus) {
+    if (!switcher || !langMenu || !langToggle) return;
+    switcher.classList.remove("is-open");
     langToggle.setAttribute("aria-expanded", "false");
     langMenu.hidden = true;
+    if (restoreFocus) langToggle.focus();
   }
 
-  function openLangMenu() {
-    if (!langSwitcher || !langToggle || !langMenu) {
-      return;
-    }
-    langSwitcher.classList.add("is-open");
+  function openLanguageMenu() {
+    if (!switcher || !langMenu || !langToggle) return;
+    switcher.classList.add("is-open");
     langToggle.setAttribute("aria-expanded", "true");
     langMenu.hidden = false;
+    var active = langMenu.querySelector('[aria-current="page"]') || langMenu.querySelector("a");
+    if (active) active.focus();
   }
 
-  function closeMenu() {
-    mobileMenu.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-    updateMenuAria();
+  function finishClose(dialog) {
+    if (activeDialog !== dialog) return;
+    activeDialog = null;
+    body.style.overflow = previousOverflow;
+    previousOverflow = "";
+    if (dialog === mobileMenu) setMenuState(false);
   }
 
-  function openMenu() {
-    mobileMenu.classList.add("is-open");
-    menuButton.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-    updateMenuAria();
+  function closeDialog(dialog) {
+    if (!dialog || !dialog.open) return;
+    dialog.close();
+    finishClose(dialog);
   }
 
-  function initLangSwitcher() {
-    langSwitcher = document.querySelector("[data-lang-switcher]");
-    langToggle = document.getElementById("lang-toggle");
-    langMenu = document.getElementById("lang-menu");
+  function openDialog(dialog) {
+    if (!dialog || typeof dialog.showModal !== "function" || dialog.open) return;
+    closeLanguageMenu(false);
+    if (activeDialog) closeDialog(activeDialog);
+    previousOverflow = body.style.overflow;
+    dialog.showModal();
+    activeDialog = dialog;
+    body.style.overflow = "hidden";
+    if (dialog === mobileMenu) setMenuState(true);
+    var focusTarget = dialog.querySelector("[data-modal-close], #mobile-menu-close");
+    if (focusTarget) focusTarget.focus();
+  }
 
-    if (!langSwitcher || !langToggle || !langMenu) {
-      return;
-    }
-
-    langToggle.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (langSwitcher.classList.contains("is-open")) {
-        closeLangMenu();
-      } else {
-        openLangMenu();
+  function focusAnchorAfterClose(link) {
+    var href = link.getAttribute("href");
+    if (!href || href.charAt(0) !== "#" || href === "#") return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    window.requestAnimationFrame(function () {
+      if (!target.hasAttribute("tabindex")) {
+        target.setAttribute("tabindex", "-1");
+        target.addEventListener("blur", function () { target.removeAttribute("tabindex"); }, {once:true});
       }
+      target.focus({preventScroll:true});
     });
+  }
 
-    i18nIndex.langOptions.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var next = btn.getAttribute("data-lang-option");
-        if (next && next !== currentLang) {
-          applyLanguage(next);
-        }
-        closeLangMenu();
+  document.querySelectorAll("dialog").forEach(function (dialog) {
+    dialog.addEventListener("close", function () { finishClose(dialog); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog && dialog.classList.contains("modal-overlay")) closeDialog(dialog);
+    });
+    dialog.querySelectorAll("[data-modal-close], #mobile-menu-close").forEach(function (button) {
+      button.addEventListener("click", function () { closeDialog(dialog); });
+    });
+    dialog.querySelectorAll("[data-modal-jump], .mobile-overlay-nav a, .mobile-overlay-actions a, .mobile-overlay-lang a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        closeDialog(dialog);
+        focusAnchorAfterClose(link);
       });
     });
+  });
 
-    document.addEventListener("click", function (e) {
-      if (!langSwitcher.contains(e.target)) {
-        closeLangMenu();
-      }
-    });
+  document.querySelectorAll("[data-modal-open]").forEach(function (button) {
+    var dialog = document.getElementById(button.getAttribute("data-modal-open"));
+    if (!dialog) return;
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", dialog.id);
+    button.addEventListener("click", function () { openDialog(dialog); });
+  });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeLangMenu();
-      }
-    });
-  }
-
-  function initMobileMenu() {
-    menuButton = document.getElementById("mobile-menu-button");
-    mobileMenu = document.getElementById("mobile-menu");
-
-    if (!menuButton || !mobileMenu) {
-      return;
-    }
-
-    var mobileLinks = mobileMenu.querySelectorAll("a");
-    var closeBtn = document.getElementById("mobile-menu-close");
-
+  if (menuButton && mobileMenu) {
     menuButton.addEventListener("click", function () {
-      if (mobileMenu.classList.contains("is-open")) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
+      if (mobileMenu.open) closeDialog(mobileMenu);
+      else openDialog(mobileMenu);
     });
-
-    if (closeBtn) {
-      closeBtn.addEventListener("click", closeMenu);
-    }
-
-    mobileLinks.forEach(function (link) {
-      link.addEventListener("click", closeMenu);
-    });
-
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 768) {
-        closeMenu();
+      if (window.innerWidth > MOBILE_BREAKPOINT && mobileMenu.open) {
+        closeDialog(mobileMenu);
+        var brand = document.querySelector(".brand");
+        if (brand) brand.focus();
       }
     });
   }
 
-  function init() {
-    var yearEl = document.getElementById("current-year");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
-    }
-
-    i18nIndex = buildI18nIndex();
-    initLangSwitcher();
-    initMobileMenu();
-    applyLanguage(getStoredLang());
+  if (switcher && langToggle && langMenu) {
+    langToggle.addEventListener("click", function () {
+      if (langMenu.hidden) openLanguageMenu();
+      else closeLanguageMenu(false);
+    });
+    switcher.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !switcher.contains(event.relatedTarget)) closeLanguageMenu(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!switcher.contains(event.target)) closeLanguageMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !langMenu.hidden) {
+        closeLanguageMenu(true);
+      }
+    });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  var year = document.getElementById("current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
 })();
